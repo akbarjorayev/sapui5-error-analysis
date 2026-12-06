@@ -52,6 +52,7 @@
 						noDataText="{worklistView>/tableNoDataText}"
 						updateFinished=".onUpdateFinished"
 						width="auto"
+						selectionChange=".onTableItemSelect"
 						mode="MultiSelect"
 						items="{
 							path: '/Products',
@@ -134,10 +135,10 @@
 			<semantic:SendEmailAction id="shareEmail" press=".onShareEmailPress"/>
 		</semantic:sendEmailAction>
 		<semantic:positiveAction>
-			<semantic:PositiveAction text="{i18n>TableProductsReorder}" press=".onUpdateStockObjects"/>
+			<semantic:PositiveAction enabled="{worklistView>/buttonsEnabled}" text="{i18n>TableProductsReorder}" press=".onUpdateStockObjects"/>
 		</semantic:positiveAction>
 		<semantic:negativeAction>
-			<semantic:NegativeAction text="{i18n>TablePorductsUnlist}" press=".onUnlistObjects"/>
+			<semantic:NegativeAction enabled="{worklistView>/buttonsEnabled}" text="{i18n>TablePorductsUnlist}" press=".onUnlistObjects"/>
 		</semantic:negativeAction>
 	</semantic:SemanticPage>
 </mvc:View>

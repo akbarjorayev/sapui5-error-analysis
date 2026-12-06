@@ -42,7 +42,8 @@ sap.ui.define([
 					inStock: 0,
 					shortage: 0,
 					outOfStock: 0,
-					countAll: 0
+					countAll: 0,
+					buttonsEnabled: false
 				});
 				this.setModel(oViewModel, "worklistView");
 
@@ -141,7 +142,13 @@ sap.ui.define([
 				oTable.getBinding("items").refresh();
 			},
 
-		
+			onTableItemSelect() {
+				const oTable = this.byId("table");
+				const aSelected = oTable.getSelectedItems();
+				const oViewModel = this.getModel("worklistView");
+
+				oViewModel.setProperty("/buttonsEnabled", !!aSelected.length);
+			},
 
 			/**
 			 * Internal helper method to apply both filter and search state together on the list binding
@@ -194,6 +201,9 @@ sap.ui.define([
 				// however, we just assume that every single request was successful and display a success message once
 				if (iRequestNumber === iTotalRequests) {
 					MessageToast.show(this.getModel("i18n").getResourceBundle().getText("StockRemovedSuccessMsg", [iTotalRequests]));
+
+					const oViewModel = this.getModel("worklistView");
+					oViewModel.setProperty("/buttonsEnabled", false);
 				}
 			},
 
